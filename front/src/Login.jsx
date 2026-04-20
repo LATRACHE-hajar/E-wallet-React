@@ -1,12 +1,31 @@
+import React, { useState } from 'react';
+import { finduserbymail } from './database.js';
 import logoImg from './assets/e-wallet-logo.avif';
 import loginGif from './assets/e-Wallet6.gif';
 
-export default function Login() {
+export default function Login({ onLoginSuccess, onNavigate }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const handleLogin = () => {
+    if (!email || !password) {
+      alert("Il faut remplir les champs !");
+      return;
+    }
+    
+    const user = finduserbymail(email, password);
+    
+    if (user) {
+      onLoginSuccess(user); 
+    } else {
+      alert("Email ou password incorrect !");
+    }
+  };
+
   return (
     <div className="login-page">
       <header>
         <nav className="navbar">
-          <a href="/" className="logo">
+          <a href="/" className="logo" onClick={() => onNavigate('home')}>
             <img src={logoImg} alt="Logo E-Wallet" />
           </a>
           <ul className="nav-links">
@@ -31,6 +50,8 @@ export default function Login() {
                 <input 
                   type="email" 
                   placeholder="Adresse e-mail" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   required 
                 />
               </div>
@@ -38,11 +59,13 @@ export default function Login() {
                 <input 
                   type="password" 
                   placeholder="Mot de passe" 
+                  value={password} 
+                  onChange={(e) => setPassword(e.target.value)}
                   required 
                 />
                 <span className="toggle-password">👁</span>
               </div>
-              <button type="button" className="btn btn-primary">
+              <button type="button" className="btn btn-primary" onClick={handleLogin}>
                 Se connecter
               </button>
             </form>

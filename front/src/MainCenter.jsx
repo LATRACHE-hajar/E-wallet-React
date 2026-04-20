@@ -1,5 +1,5 @@
 import Image from './assets/e-Wallet6.gif';
-export default function MainCenter() {
+export default function MainCenter({ onNavigate }) {
   return (
     <main>
       <section className="hero">
@@ -10,7 +10,7 @@ export default function MainCenter() {
             paiements et transactions grâce à notre solution moderne.
           </p>
           <div className="buttons">
-            <button className="btn btn-primary" id="Loginbtn">Login</button>
+            <button className="btn btn-primary" id="Loginbtn" onClick={() => onNavigate('login')} >Login</button>
             <button className="btn btn-secondary" id="Signinbtn">Sign in</button>
           </div>
         </div>
